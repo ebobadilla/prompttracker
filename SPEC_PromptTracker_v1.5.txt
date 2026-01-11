@@ -1,0 +1,105 @@
+PromptTracker Specification v1.5
+================================
+
+Status: Draft (Public)
+Audience: Humans, LLMs, and deterministic compilers
+
+--------------------------------
+1. PURPOSE
+--------------------------------
+PromptTracker defines music as symbolic data.
+It generates patterns, not audio.
+Sound rendering is deterministic; meaning is human-driven.
+
+--------------------------------
+2. CORE CONCEPTS
+--------------------------------
+- Pattern: A block of musical events (rows x channels)
+- Instrument Map (.map): ID -> WAV filename
+- Sequencer (ORDER): Playlist of patterns
+- Compiler: Deterministic transformation to XM
+
+--------------------------------
+3. FILE TYPES
+--------------------------------
+- .pt   : Pattern text file (this spec)
+- .map  : Instrument mapping file
+- .xm   : Output module (interchange format)
+
+--------------------------------
+4. GLOBAL HEADER (.pt)
+--------------------------------
+Applies to the whole song.
+
+BPM: <integer>
+SPEED: <integer>
+KIT: <filename.map>   (optional)
+
+--------------------------------
+5. ORDER (SEQUENCER)
+--------------------------------
+Defines the song structure.
+
+ORDER: 00, 01, 01, 02, 01, 00
+
+Rules:
+- Two-digit pattern IDs (00–99)
+- Max 256 entries
+- If missing, defaults to ORDER: 00
+
+--------------------------------
+6. PATTERN BLOCKS
+--------------------------------
+Each pattern is a reusable block.
+
+PATTERN 00
+ROWS: 32
+00 | 1 C-5 40 -- | -- --- -- -- | -- --- -- -- | -- --- -- --
+
+Rules:
+- PATTERN <ID> starts a block
+- ROWS applies only to that pattern
+- Grid format identical to v1.1
+
+--------------------------------
+7. CELL FORMAT
+--------------------------------
+INSTR  NOTE  VOL  FX
+
+Example:
+1 C-5 40 --
+
+Empty:
+-- --- -- --
+
+--------------------------------
+8. INSTRUMENT MAP (.map)
+--------------------------------
+Simple numeric mapping.
+
+1 = kick.wav
+2 = snare.wav
+3 = hihat.wav
+
+Rules:
+- WAV files live in /samples
+- WAV must be PCM 16-bit
+
+--------------------------------
+9. DETERMINISM
+--------------------------------
+Same input (.pt + .map + WAVs)
+must always produce the same output (.xm).
+
+No randomness.
+No hidden state.
+
+--------------------------------
+10. NON-GOALS
+--------------------------------
+- No emotion generation
+- No audio synthesis
+- No black boxes
+
+--------------------------------
+END OF SPEC
